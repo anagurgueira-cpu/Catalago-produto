@@ -1,25 +1,268 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Lumina | Maquiagem</title>
 
+    <!-- Bootstrap CSS e Ícones -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Seu CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="produtos-container">
-        <h1>Lumina</h1>
-        <form id="filtroForm">
-            <label for="inputField">Categoria do Produto:</label>
-            <input type="text" id="inputField" placeholder="Digite a categoria...">
-            <button type="submit" id="submitButton">Buscar</button>
-        </form>
 
-        <div id="produtosContainer"></div>
-    </div>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">LUMINA</a>
 
+            <!-- Botão hambúrguer: abre/fecha o menu no celular -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <!-- Links âncora -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#categorias">Categorias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#produtos">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#marcas">Marcas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+
+                <!-- Busca rápida da navbar -->
+                <form class="d-flex busca-nav me-lg-3 mb-2 mb-lg-0" id="buscaNav">
+                    <input class="form-control" type="search" id="buscaNavInput" placeholder="Buscar produtos" aria-label="Buscar">
+                    <button class="btn" type="submit" aria-label="Buscar"><i class="bi bi-search"></i></button>
+                </form>
+
+                <!-- Ícone da sacola com a bolinha de quantidade -->
+                <button class="btn text-white position-relative" type="button" aria-label="Carrinho">
+                    <i class="bi bi-bag fs-5"></i>
+                    <span id="contadorCarrinho" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary carrinho-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CARROSSEL (mb-5 cria o espaço até a seção de categorias) -->
+    <section id="inicio" class="mb-5">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="hero-slide hero-1">
+                        <div class="container py-5">
+                            <h1>Blushes que viram assunto</h1>
+                            <p class="lead mb-4">De Rare Beauty a Dior, escolha o seu tom de bochecha.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="hero-slide hero-2">
+                        <div class="container py-5">
+                            <h1>Gloss com brilho de verdade</h1>
+                            <p class="lead mb-4">Fenty, Mari Maria, MAC, Bruna Tavares e mais.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="hero-slide hero-3">
+                        <div class="container py-5">
+                            <h1>Paletas para todos os olhares</h1>
+                            <p class="lead mb-4">Tom Ford, Natasha Denona, Huda Beauty e outras.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setas de anterior / próximo -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== CATEGORIAS ========== -->
+    <section id="categorias" class="secao">
+        <div class="container">
+            <h2 class="secao-titulo mb-4">Compre por categoria</h2>
+            <div class="row g-3">
+                <div class="col-12 col-md-4"><a href="#produtos" class="cat-tile cat-blush" data-filtro="blush">Blush</a></div>
+                <div class="col-12 col-md-4"><a href="#produtos" class="cat-tile cat-gloss" data-filtro="gloss">Gloss</a></div>
+                <div class="col-12 col-md-4"><a href="#produtos" class="cat-tile cat-sombra" data-filtro="sombra">Sombra</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRODUTOS ========== -->
+    <section id="produtos" class="secao pt-0">
+        <div class="container">
+
+            <!-- Título + seletor de ordenação -->
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <h2 class="secao-titulo mb-0">Nossos produtos</h2>
+                <div class="d-flex align-items-center gap-2">
+                    <label for="ordenar" class="small fw-semibold">Ordenar:</label>
+                    <select id="ordenar" class="form-select form-select-sm w-auto bg-dark text-light border-secondary">
+                        <option value="">Padrão</option>
+                        <option value="menor">Menor preço</option>
+                        <option value="maior">Maior preço</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Formulário de filtro -->
+            <form id="filtroForm" class="row g-2 mb-3">
+                <div class="col-12 col-md">
+                    <input type="text" id="inputField" class="form-control rounded-pill bg-dark text-light border-secondary"
+                           placeholder="Busque por categoria, marca ou nome">
+                </div>
+                <div class="col-12 col-md-auto d-flex gap-2">
+                    <button type="submit" class="btn btn-preto px-4">Filtrar</button>
+                    <button type="button" id="limparBtn" class="btn btn-outline-light rounded-pill">Limpar</button>
+                </div>
+            </form>
+
+            <!-- Botões rápidos de categoria -->
+            <div id="pills" class="d-flex flex-wrap gap-2 mb-4">
+                <button class="pill ativo" data-filtro="">Todos</button>
+                <button class="pill" data-filtro="blush">Blush</button>
+                <button class="pill" data-filtro="gloss">Gloss</button>
+                <button class="pill" data-filtro="sombra">Sombra</button>
+            </div>
+
+            <!-- Texto "X produto(s) encontrado(s)" -->
+            <p id="resultadoInfo" class="text-secondary small"></p>
+
+            <!-- Aqui o JavaScript insere os cards dos produtos -->
+            <div id="produtosContainer" class="row g-4"></div>
+        </div>
+    </section>
+
+    <!-- ========== MARCAS ========== -->
+    <section id="marcas" class="secao marcas-faixa">
+        <div class="container text-center">
+            <h2 class="secao-titulo mb-4">Marcas que você ama</h2>
+            <div class="row g-3 justify-content-center">
+                <div class="col-6 col-md-3 marca-item">DIOR</div>
+                <div class="col-6 col-md-3 marca-item">NARS</div>
+                <div class="col-6 col-md-3 marca-item">TOM FORD</div>
+                <div class="col-6 col-md-3 marca-item">FENTY BEAUTY</div>
+                <div class="col-6 col-md-3 marca-item">RARE BEAUTY</div>
+                <div class="col-6 col-md-3 marca-item">MARI MARIA</div>
+                <div class="col-6 col-md-3 marca-item">BRUNA TAVARES</div>
+                <div class="col-6 col-md-3 marca-item">HUDA BEAUTY</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BENEFÍCIOS ========== -->
+    <section class="secao">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3 beneficio">
+                    <i class="bi bi-truck"></i>
+                    <h3 class="h6 fw-bold mt-2">Frete grátis</h3>
+                    <p class="small text-secondary mb-0">Em compras acima de R$ 299.</p>
+                </div>
+                <div class="col-6 col-md-3 beneficio">
+                    <i class="bi bi-credit-card"></i>
+                    <h3 class="h6 fw-bold mt-2">Parcelamento</h3>
+                    <p class="small text-secondary mb-0">Em até 6x sem juros.</p>
+                </div>
+                <div class="col-6 col-md-3 beneficio">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <h3 class="h6 fw-bold mt-2">Troca fácil</h3>
+                    <p class="small text-secondary mb-0">7 dias para trocar ou devolver.</p>
+                </div>
+                <div class="col-6 col-md-3 beneficio">
+                    <i class="bi bi-patch-check"></i>
+                    <h3 class="h6 fw-bold mt-2">Produtos originais</h3>
+                    <p class="small text-secondary mb-0">Compra segura e garantida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NEWSLETTER ========== -->
+    <section class="secao newsletter">
+        <div class="container text-center">
+            <h2 class="secao-titulo">Receba novidades e ofertas</h2>
+            <p class="text-secondary">Cadastre seu e-mail e ganhe 10% na primeira compra.</p>
+            <form id="newsletterForm" class="row g-2 justify-content-center">
+                <div class="col-12 col-md-5">
+                    <input type="email" id="emailNews" class="form-control rounded-pill bg-dark text-light border-secondary" placeholder="Seu e-mail" required>
+                </div>
+                <div class="col-12 col-md-auto">
+                    <button type="submit" class="btn btn-preto px-4">Quero receber</button>
+                </div>
+            </form>
+            <p id="newsMsg" class="mt-3 fw-semibold d-none">Cadastro feito! Confira seu e-mail.</p>
+        </div>
+    </section>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer id="contato" class="pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <h6>LUMINA</h6>
+                    <p class="small">Maquiagem das melhores marcas nacionais e internacionais.</p>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6>Categorias</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#produtos" data-filtro="blush">Blush</a></li>
+                        <li><a href="#produtos" data-filtro="gloss">Gloss</a></li>
+                        <li><a href="#produtos" data-filtro="sombra">Sombra</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6>Atendimento</h6>
+                    <ul class="list-unstyled small">
+                        <li>Trocas e devoluções</li>
+                        <li>Entrega e prazos</li>
+                        <li>Perguntas frequentes</li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-3">
+                    <h6>Contato</h6>
+                    <p class="small mb-1">contato@lumina.com.br</p>
+                    <p class="small mb-2">Seg a Sex, 9h às 18h</p>
+                    <div class="fs-5 d-flex gap-3">
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="small text-center mb-0">&copy; 2026 Lumina. Projeto de estudo.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap (JS): faz funcionar o carrossel e o menu hambúrguer -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Seu JavaScript -->
     <script src="script.js"></script>
-    
 </body>
 </html>
