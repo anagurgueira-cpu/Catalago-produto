@@ -4,7 +4,7 @@
    [0] marca | [1] descrição | [2] categoria | [3] preço | [4] caminho da imagem
    ================================================================== */
 const produtos = [
-    ['CAROLINA HERRERA', 'blush líquido carolina herrera good girl blusher', 'blush', 300.00, 'img/BlushCarolinaherrera.jpg'],
+    ['CAROLINA HERRERA', 'blush líquido carolina herrera good girl blusher', 'blush', 300.00, 'img/blushcarolina.jpg'],
     ['RARE BEAUTY', 'blush líquido rare beauty soft pinch', 'blush', 150.00, 'img/BlushRareBeauty.jpg'],
     ['BRUNA TAVARES', 'blush contorno bruna tavares bt blush', 'blush', 66.00, 'img/BlushBruna.jpg'],
     ['BRUNA TAVARES', 'blush em stick bruna tavares coca-cola', 'blush', 90.00, 'img/Blushcoca.jpg'],
