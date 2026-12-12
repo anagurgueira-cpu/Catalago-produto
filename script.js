@@ -1,5 +1,4 @@
 /* ==================================================================
-   DADOS
    Cada produto é um array com 5 posições:
    [0] marca | [1] descrição | [2] categoria | [3] preço | [4] caminho da imagem
    ================================================================== */
@@ -28,10 +27,6 @@ const produtos = [
     ['MARC JACOBS', 'blush em pó marc jacobs air blush', 'blush', 210.00, 'img/marchblush.jpg']
 ];
 
-/* ==================================================================
-   REFERÊNCIAS AO HTML
-   Guardamos os elementos em variáveis para não buscá-los toda hora.
-   ================================================================== */
 const divProdutos = document.getElementById("produtosContainer");  // onde os cards aparecem
 const campoCategoria = document.getElementById("inputField");      // campo de texto do filtro
 const formulario = document.getElementById("filtroForm");          // formulário de filtro
@@ -44,23 +39,15 @@ const contador = document.getElementById("contadorCarrinho");      // número na
 // Quantidade de itens adicionados à sacola (começa em zero)
 let itensCarrinho = 0;
 
-/* ==================================================================
-   FUNÇÃO: formatarPreco
-   Converte um número para o formato de moeda brasileiro.
-   Exemplo: 49.9 vira "R$ 49,90"
-   ================================================================== */
+// FUNÇÃO: formatarPreco 
 function formatarPreco(valor) {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-/* ==================================================================
-   FUNÇÃO: renderizarProdutos
-   Recebe uma lista de produtos e desenha um card para cada um.
-   ================================================================== */
+// Recebe uma lista de produtos e desenha um card para cada um.
+
 function renderizarProdutos(listaProdutos) {
-    // Limpa os cards anteriores antes de desenhar os novos
     divProdutos.innerHTML = "";
-    // Atualiza o texto com a quantidade de resultados
     infoResultado.textContent = `${listaProdutos.length} produto(s) encontrado(s)`;
 
     // Se a lista estiver vazia, mostra um aviso e encerra a função
@@ -74,8 +61,6 @@ function renderizarProdutos(listaProdutos) {
 
     // Para cada produto da lista, monta um card
     listaProdutos.forEach((produto) => {
-        // Desestruturação: separa o array em variáveis com nome,
-        // em vez de usar produto[0], produto[1], etc.
         const [marca, descricao, categoria, preco, imagem] = produto;
 
         // Coluna da grade: 2 por linha no celular, 3 no tablet, 4 no desktop
@@ -132,10 +117,8 @@ function renderizarProdutos(listaProdutos) {
     });
 }
 
-/* ==================================================================
-   FUNÇÃO: filtrarProdutos
-   Lê o texto digitado, filtra a lista, ordena (se pedido) e redesenha.
-   ================================================================== */
+// FUNÇÃO: filtrarProdutos
+
 function filtrarProdutos() {
     // trim() tira espaços das pontas; toLowerCase() ignora maiúsculas/minúsculas
     const valorBusca = campoCategoria.value.trim().toLowerCase();
@@ -162,11 +145,8 @@ function filtrarProdutos() {
     renderizarProdutos(resultado);
 }
 
-/* ==================================================================
-   FUNÇÃO: aplicarFiltro
-   Atalho usado por banners, categorias, botões e links do rodapé.
-   Preenche o campo de busca, destaca o botão certo e filtra.
-   ================================================================== */
+// FUNÇÃO: aplicarFiltro
+ 
 function aplicarFiltro(valor) {
     campoCategoria.value = valor;
     // classList.toggle(classe, condição): adiciona "ativo" só no botão correspondente
@@ -174,9 +154,7 @@ function aplicarFiltro(valor) {
     filtrarProdutos();
 }
 
-/* ==================================================================
-   EVENTOS
-   ================================================================== */
+// EVENTOS
 
 // Envio do formulário de filtro (clicar em "Filtrar" ou apertar Enter)
 formulario.addEventListener('submit', function (event) {
@@ -212,8 +190,5 @@ document.getElementById('newsletterForm').addEventListener('submit', function (e
     this.reset();                                                    // limpa o formulário
 });
 
-/* ==================================================================
-   INICIALIZAÇÃO
-   Ao abrir a página, mostra todos os produtos.
-   ================================================================== */
+// Ao abrir a página, mostra todos os produtos
 renderizarProdutos(produtos);
