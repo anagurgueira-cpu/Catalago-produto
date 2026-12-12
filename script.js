@@ -3,17 +3,17 @@
    [0] marca | [1] descrição | [2] categoria | [3] preço | [4] caminho da imagem
    ================================================================== */
 const produtos = [
-    ['CAROLINA HERRERA', 'blush líquido carolina herrera good girl blusher', 'blush', 300.00, 'img/blushcarolina.jpg'],
+    ['CAROLINA HERRERA', 'blush líquido carolina herrera good girl blusher', 'blush', 300.00, 'img/blushCarolina.jpg'],
     ['RARE BEAUTY', 'blush líquido rare beauty soft pinch', 'blush', 150.00, 'img/BlushRareBeauty.jpg'],
     ['BRUNA TAVARES', 'blush contorno bruna tavares bt blush', 'blush', 66.00, 'img/blushBruna.jpg'],
-    ['BRUNA TAVARES', 'blush em stick bruna tavares coca-cola', 'blush', 90.00, 'img/blushcoca.jpg'],
-    ['FRAN BY FRANCINY EHLKE', 'gloss labial fran by franciny ehlke franboesa', 'Gloss', 70.00, 'img/glossfranframboesa.jpg'],
-    ['BRUNA TAVARES', 'Gloss parceria brigerton', 'Gloss', 83.00, 'img/btbrigerton.jpg'],
+    ['BRUNA TAVARES', 'blush em stick bruna tavares coca-cola', 'blush', 90.00, 'img/blushCoca.jpg'],
+    ['FRAN BY FRANCINY EHLKE', 'gloss labial fran by franciny ehlke franboesa', 'Gloss', 70.00, 'img/glossfran.jpg'],
+    ['BRUNA TAVARES', 'Gloss parceria brigerton', 'Gloss', 83.00, 'img/BTbrigerton.jpg'],
     ['MARI MARIA', 'gloss mari maria lip juice', 'Gloss', 56.00, 'img/lipjuice.jpg'],
     ['Too Faced', 'sombra em stick too faced quickie queen', 'Sombra', 150.00, 'img/sombratoofaced.jpg'],
     ['Guerlain', 'paleta de sombras guerlain ombres g', 'Sombra', 573.00, 'img/sombragurlain.jpg'],
     ['DIOR', 'blush dior backstage rosy glow', 'blush', 285.00, 'img/diorblush.jpg'],
-    ['NARS', 'blush em pó nars orgasm', 'blush', 249.00, 'img/BlushNars.jpg'],
+    ['NARS', 'blush em pó nars orgasm', 'blush', 249.00, 'img/blushnars.jpg'],
     ['BENEFIT', 'blush em pó benefit hoola', 'blush', 195.00, 'img/Benefit.jpg'],
     ['MARI MARIA', 'blush compacto mari maria beauty', 'blush', 49.90, 'img/BlushMari.jpg'],
     ['FENTY BEAUTY', 'gloss bomb fenty beauty universal lip luminizer', 'Gloss', 139.00, 'img/GlossFenty.jpg'],
